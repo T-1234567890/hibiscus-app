@@ -1,0 +1,120 @@
+.film-hero h1 {
+  font-size: clamp(2.6rem, 6.5vw, 5rem);
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.film-features {
+  scroll-margin-top: 100px;
+  padding-block: clamp(34px, 6vw, 72px);
+  border-block: 1px solid var(--line);
+  background: var(--bg-elevated);
+}
+
+.film-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(820px, var(--section));
+  gap: clamp(24px, 5vw, 62px);
+}
+
+.film-feature-grid h2,
+.film-section-heading h2 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+.film-feature-grid p,
+.film-section-heading > p {
+  margin: 0;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+.film-screenshots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(920px, var(--section));
+  gap: clamp(20px, 4vw, 56px);
+  padding-top: clamp(16px, 3vw, 36px);
+}
+
+.film-screenshots figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.film-screenshots img {
+  width: 100%;
+  height: auto;
+}
+
+.film-screenshots figcaption {
+  display: grid;
+  gap: 4px;
+  margin-top: 14px;
+  text-align: center;
+}
+
+.film-screenshots figcaption span {
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+
+.film-gallery {
+  padding-block: clamp(50px, 8vw, 100px);
+}
+
+.film-section-heading {
+  text-align: center;
+}
+
+.film-sample-carousel {
+  --screenshot-width: min(82vw, 950px);
+  --sample-height: clamp(190px, 46vw, 520px);
+  position: relative;
+}
+
+.film-sample-carousel .screenshot-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  height: var(--sample-height);
+  place-items: center;
+}
+
+.film-sample-carousel img {
+  width: auto;
+  height: auto;
+  max-height: var(--sample-height);
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+@media (max-width: 600px) {
+  .film-feature-grid,
+  .film-screenshots {
+    grid-template-columns: 1fr;
+  }
+
+  .film-screenshots {
+    width: min(430px, var(--section));
+    gap: 24px;
+  }
+
+  .film-screenshots figure {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    gap: 16px;
+  }
+
+  .film-screenshots figcaption {
+    margin-top: 0;
+    text-align: left;
+  }
+}

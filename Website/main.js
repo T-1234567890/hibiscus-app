@@ -98,11 +98,12 @@
   carousel.append(...trailingCards);
 
   const trackCards = [...carousel.querySelectorAll(".screenshot-card")];
+  const itemLabel = carousel.dataset.carouselItemLabel || "screenshot";
   const dots = cards.map((_, index) => {
     const dot = document.createElement("button");
     dot.type = "button";
     dot.className = "carousel-dot";
-    dot.setAttribute("aria-label", `Show screenshot ${index + 1} of ${cards.length}`);
+    dot.setAttribute("aria-label", `Show ${itemLabel} ${index + 1} of ${cards.length}`);
     dotsContainer?.append(dot);
     return dot;
   });
@@ -275,11 +276,12 @@
   });
   carousel.addEventListener("wheel", () => resumeAutoplaySoon(), { passive: true });
 
+  const visibleRatio = Number(carousel.dataset.carouselVisibleRatio ?? 0.45);
   const visibilityObserver = new IntersectionObserver(([entry]) => {
-    carouselVisible = entry.isIntersecting && entry.intersectionRatio >= 0.45;
+    carouselVisible = entry.isIntersecting && entry.intersectionRatio >= visibleRatio;
     if (carouselVisible) startAutoplay();
     else pauseAutoplay();
-  }, { threshold: [0, 0.45] });
+  }, { threshold: [0, visibleRatio] });
 
   visibilityObserver.observe(carousel);
   document.addEventListener("visibilitychange", () => startAutoplay());
